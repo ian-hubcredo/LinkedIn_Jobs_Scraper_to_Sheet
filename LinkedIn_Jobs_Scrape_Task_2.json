@@ -1,0 +1,320 @@
+{
+  "name": "LinkedIn Jobs Scrape Task-2",
+  "nodes": [
+    {
+      "parameters": {
+        "fieldToSplitOut": "title , company, location, url",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        816,
+        128
+      ],
+      "id": "8e1c9d86-8d93-4211-9c32-023b5bf04e1d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "div.base-card, .base-search-card__title",
+              "returnArray": true
+            },
+            {
+              "key": "company",
+              "cssSelector": "div.base-card .base-search-card__subtitle a",
+              "returnArray": true
+            },
+            {
+              "key": "location",
+              "cssSelector": "div.base-card, .job-search-card__location",
+              "returnArray": true
+            },
+            {
+              "key": "url",
+              "cssSelector": "div.base-card, .base-card__full-link",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d8a80844-7535-45a2-9df5-07219c12e1c5",
+      "name": "Extract Job Details",
+      "type": "n8n-nodes-base.htmlExtract",
+      "typeVersion": 1,
+      "position": [
+        560,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "LinkedIn Job Listing Scrape Request",
+        "formDescription": "This form accepts a LinkedIn job search URL, scrapes all available job listings from the specified page, and stores the results in a Google Sheet.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "LinkedIn Job Search URL"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        128
+      ],
+      "id": "cbd455c7-e3af-43f6-89d9-7b6fe13cd57e",
+      "name": "On form submission",
+      "webhookId": "<REDACTED_WEBHOOK_ID>"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rgaioqV96dax87Y8be0cb_N57Mq4Sz0QQle383Xsxg8",
+          "mode": "list",
+          "cachedResultName": "LinkedIn Jobs - Task-2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/<REDACTED_SHEET_ID>/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/<REDACTED_SHEET_ID>/edit#gid=0"
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "Job Title ",
+              "fieldValue": "={{ $json.title }}"
+            },
+            {
+              "fieldId": "Company ",
+              "fieldValue": "={{ $json.company }}"
+            },
+            {
+              "fieldId": "Location",
+              "fieldValue": "={{ $json.location }}"
+            },
+            {
+              "fieldId": "Job URL",
+              "fieldValue": "={{ $json.url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "79ac312e-4102-4489-a240-484f518c3c20",
+      "name": "Store Job Listings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        1072,
+        128
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.linkedin.com/jobs/search/?keywords=(%22lead%20generation%22%20OR%20%22sales%20automation%22%20OR%20%22B2B%20sales%22)%20AND%20(freelancer%20OR%20freelancers%20OR%20freelance%20OR%20agency%20OR%20agencies%20OR%20contractor)&location=United%20States&geoId=103644278&f_TPR=&f_WT=2&position=1&pageNum=0",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "2478a938-f5fd-4d8a-9cd5-52a1acd73154",
+      "name": "Fetch LinkedIn Jobs ",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [
+        320,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Form Trigger\n\n",
+        "height": 352,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "2e47e0ac-fb21-401b-bf3a-ece8fae80b97",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Fetch LinkedIn Job Listings",
+        "height": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "971b2bff-83b1-4bb3-8e39-cb2c7da6b4d6",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Extracts Job Details",
+        "height": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        496,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "471f6925-cc13-4879-840c-2481f3edb83e",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Splitting Data for Storing\n",
+        "height": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        752,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "481296db-fae6-4063-9b2b-47cc7c1ec1e1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Storing Job Listing in Spreadsheet",
+        "height": 352,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1008,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "ff56b722-9b68-48ee-acc3-0ee39ad089d3",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code Node - LinkedIn Job Details Extractor (Improved Company & Location)\n\n// Get the HTML content from the previous HTTP Request node\nconst htmlContent = $input.first().json.data\n\n// Function to decode HTML entities\nfunction decodeHtmlEntities(text) {\n  const entities = {\n    '&amp;': '&',\n    '&lt;': '<',\n    '&gt;': '>',\n    '&quot;': '\"',\n    '&#39;': \"'\",\n    '&nbsp;': ' '\n  };\n  return text.replace(/&[a-z0-9#]+;/gi, match => entities[match] || match);\n}\n\n// Function to clean text\nfunction cleanText(text) {\n  if (!text) return '';\n  return decodeHtmlEntities(text)\n    .replace(/\\s+/g, ' ')\n    .replace(/^\\s*at\\s*/i, '') // Remove \"at \" prefix common in company names\n    .trim();\n}\n\n// Function to extract company name from URL\nfunction extractCompanyFromUrl(url) {\n  const match = url.match(/-at-([^-]+)-\\d+/);\n  if (match) {\n    return match[1].replace(/-/g, ' ').replace(/\\b\\w/g, l => l.toUpperCase());\n  }\n  return '';\n}\n\n// Function to extract job details\nfunction extractJobDetails(html) {\n  const jobs = [];\n  \n  // Get all job links first\n  const jobLinkRegex = /<a[^>]*href=\"([^\"]*\\/jobs\\/view\\/[^\"]*)\"[^>]*>(.*?)<\\/a>/gis;\n  const jobLinks = [];\n  let match;\n  \n  while ((match = jobLinkRegex.exec(html)) !== null) {\n    jobLinks.push({\n      url: match[1],\n      linkContent: match[2]\n    });\n  }\n  \n  console.log(`Found ${jobLinks.length} job links`);\n  \n  // Process each job link\n  jobLinks.forEach((jobLink, index) => {\n    const job = {\n      title: '',\n      company: '',\n      location: '',\n      url: jobLink.url.startsWith('/') ? 'https://www.linkedin.com' + jobLink.url : jobLink.url,\n      index: index + 1\n    };\n    \n    // Extract title from link content\n    const titleMatch = jobLink.linkContent.match(/>([^<]+)</);\n    if (titleMatch) {\n      job.title = cleanText(titleMatch[1]);\n    } else {\n      job.title = cleanText(jobLink.linkContent.replace(/<[^>]*>/g, ''));\n    }\n    \n    // Extract company from URL as fallback\n    job.company = extractCompanyFromUrl(job.url);\n    \n    // Find the broader context around this job link to extract company and location\n    const urlPattern = jobLink.url.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n    const contextRegex = new RegExp(`([\\\\s\\\\S]{0,1000})${urlPattern}([\\\\s\\\\S]{0,1000})`, 'i');\n    const contextMatch = html.match(contextRegex);\n    \n    if (contextMatch) {\n      const context = contextMatch[1] + contextMatch[2];\n      \n      // Enhanced company extraction patterns\n      const companyPatterns = [\n        // Pattern 1: \"at company-name\" in URL\n        /-at-([^-\\d]+)-\\d+/,\n        // Pattern 2: Common LinkedIn company patterns\n        /<h4[^>]*class=\"[^\"]*company[^\"]*\"[^>]*[^>]*>([^<]+)</i,\n        /<span[^>]*class=\"[^\"]*company[^\"]*\"[^>]*>([^<]+)</i,\n        /<div[^>]*class=\"[^\"]*company[^\"]*\"[^>]*>([^<]+)</i,\n        // Pattern 3: Text after \"at \" \n        /\\bat\\s+([A-Z][^,\\n\\r<]{2,50})(?:\\s|$|<)/i,\n        // Pattern 4: Look for company indicators\n        /company[^>]*>([^<]+)</i\n      ];\n      \n      for (const pattern of companyPatterns) {\n        const companyMatch = context.match(pattern) || job.url.match(pattern);\n        if (companyMatch && companyMatch[1]) {\n          let company = cleanText(companyMatch[1]);\n          if (company.length > 3 && company.length < 100) {\n            job.company = company;\n            break;\n          }\n        }\n      }\n      \n      // Enhanced location extraction patterns\n      const locationPatterns = [\n        // Pattern 1: Common location formats\n        /([A-Z][a-z]+,\\s*[A-Z]{2,3}(?:\\s+\\d{5})?)/,\n        // Pattern 2: Remote indicators\n        /(Remote|Hybrid|Work from home)/i,\n        // Pattern 3: LinkedIn location classes\n        /<span[^>]*class=\"[^\"]*location[^\"]*\"[^>]*>([^<]+)</i,\n        /<div[^>]*class=\"[^\"]*location[^\"]*\"[^>]*>([^<]+)</i,\n        // Pattern 4: States and countries\n        /\\b(United States|USA|US|Canada|UK|Australia|Germany|France|India|Singapore|Remote)\\b/i,\n        // Pattern 5: Major cities\n        /\\b(New York|San Francisco|Los Angeles|Chicago|Boston|Seattle|Austin|Denver|Atlanta|Miami|London|Toronto|Vancouver|Sydney|Berlin|Paris|Mumbai|Bangalore|Singapore)\\b/i\n      ];\n      \n      for (const pattern of locationPatterns) {\n        const locationMatch = context.match(pattern);\n        if (locationMatch && locationMatch[1]) {\n          let location = cleanText(locationMatch[1]);\n          if (location.length > 2) {\n            job.location = location;\n            break;\n          }\n        }\n      }\n      \n      // Additional extraction from surrounding text\n      if (!job.company || job.company.length < 3) {\n        // Look for capitalized words that might be company names\n        const words = context.match(/\\b[A-Z][a-zA-Z]{2,20}(?:\\s+[A-Z][a-zA-Z]{2,20}){0,3}\\b/g);\n        if (words) {\n          for (const word of words) {\n            const cleanWord = cleanText(word);\n            if (cleanWord.length > 3 && cleanWord.length < 50 && \n                !cleanWord.match(/^(Job|Career|Apply|View|LinkedIn|Search|Results?)$/i)) {\n              job.company = cleanWord;\n              break;\n            }\n          }\n        }\n      }\n    }\n    \n    // Fallback: Extract from title if company still not found\n    if (!job.company && job.title) {\n      const titleParts = job.title.split(' - ');\n      if (titleParts.length > 1) {\n        job.company = cleanText(titleParts[titleParts.length - 1]);\n      }\n    }\n    \n    // Ensure we have some data before adding\n    if (job.title || job.url) {\n      jobs.push(job);\n      console.log(`Job ${index + 1}: \"${job.title}\" at \"${job.company}\" in \"${job.location}\"`);\n    }\n  });\n  \n  return jobs;\n}\n\n// Main execution\nconst jobs = extractJobDetails(htmlContent);\nconsole.log(`Successfully extracted ${jobs.length} jobs`);\n\n// Return results\nreturn jobs.map(job => ({\n  json: {\n    title: job.title || 'Not found',\n    company: job.company || 'Not found', \n    location: job.location || 'Not found',\n    url: job.url || 'Not found',\n    extractedAt: new Date().toISOString(),\n    source: 'LinkedIn'\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        608
+      ],
+      "id": "6ece3907-b9cc-4ad3-90a4-b3c8c18af995",
+      "name": "Code",
+      "alwaysOutputData": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Job Details Extraction and Data Transformation\n\n",
+        "height": 384
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        496,
+        400
+      ],
+      "typeVersion": 1,
+      "id": "a1ea2c44-fe20-42e1-8d21-b8d6ee459238",
+      "name": "Sticky Note5"
+    }
+  ],
+  "connections": {
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Store Job Listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Job Details": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Fetch LinkedIn Jobs ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch LinkedIn Jobs ": {
+      "main": [
+        [
+          {
+            "node": "Extract Job Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "LinkedIn Job Search URL": "https://www.linkedin.com/jobs/search/?keywords=(%22lead%20generation%22%20OR%20%22sales%20automation%22%20OR%20%22B2B%20sales%22)%20AND%20(freelancer%20OR%20freelancers%20OR%20freelance%20OR%20agency%20OR%20agencies%20OR%20contractor)&location=United%20States&geoId=103644278&f_TPR=&f_WT=2&position=1&pageNum=0",
+          "submittedAt": "2025-09-09T13:39:24.484+05:30",
+          "formMode": "test"
+        }
+      }
+    ]
+  },
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
